@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useState } from "react";
 import { NavLink } from "react-router";
 
 const Navbar = () => {
+  const [active,setActive] = useState(false)
   return (
     <div>
       <nav className="bg-neutral-primary fixed bg-[#ffff]  left-0  w-full z-20 top-0 start-0 border-b border-default">
@@ -19,7 +20,7 @@ const Navbar = () => {
               Flowbite
             </span>
           </a>
-          <button
+          <button onClick={() => setActive(!active)}
             data-collapse-toggle="navbar-default"
             type="button"
             className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
@@ -44,7 +45,12 @@ const Navbar = () => {
               />
             </svg>
           </button>
-          <div className="hidden w-full md:block md:w-auto" id="navbar-default">
+          <div
+            className={`${
+              active ? "block" : "hidden"
+            } w-full md:block md:w-auto`}
+            id="navbar-default"
+          >
             <ul className="font-medium flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary">
               <li>
                 <NavLink to="/" end>
@@ -62,10 +68,14 @@ const Navbar = () => {
                 </NavLink>
               </li>
               <li>
-                <NavLink to = "service" end>Services</NavLink>
+                <NavLink to="service" end>
+                  Services
+                </NavLink>
               </li>
               <li>
-                <NavLink to = "contact" end >Contact</NavLink>
+                <NavLink to="contact" end>
+                  Contact
+                </NavLink>
               </li>
             </ul>
           </div>
