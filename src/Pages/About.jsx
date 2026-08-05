@@ -1,13 +1,14 @@
-import React from 'react'
-
+import React from "react";
 
 
 const About = () => {
   return (
-    <div>
- 
+    <div className=" bg-[#000] ">
+      <div className="container w-full h-screen bg-[#1d54df] flex justify-center items-center ">
+        <h1 className="text-5xl font-bold text-[#cdfc21] "> About page</h1>
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default About
+export default About;

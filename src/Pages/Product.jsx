@@ -18,6 +18,7 @@ const Product = () => {
   return (
     <>
       <div className="container">
+        <h1 className=" text-2xl md:text-4xl text-center font-semibold mb-5  ">Products</h1>
         <div className="flex flex-wrap gap-y-5 lg:justify-between justify-center  gap-y-5 ">
           {products.map((item) => {
             return (

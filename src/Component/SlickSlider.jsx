@@ -2,6 +2,8 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination, Autoplay, FreeMode } from "swiper/modules";
 import { FaArrowRight } from "react-icons/fa";
 import { FaArrowLeft } from "react-icons/fa";
+import img from "../assets/pic.jpg";
+import img2 from "../assets/pic2.png"
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -34,7 +36,7 @@ const SlickSlider = () => {
         >
           <SwiperSlide className="w-full">
             <img
-              className="w-full rounded-2xl"
+              className="w-full  h-55 lg:h-145 md:h-100  rounded-2xl"
               src="https://picsum.photos/800/300?1"
               alt="Slide 1"
             />
@@ -42,7 +44,7 @@ const SlickSlider = () => {
 
           <SwiperSlide>
             <img
-              className="w-full rounded-2xl"
+              className="w-full  h-55 lg:h-145 md:h-100  rounded-2xl"
               src="https://picsum.photos/800/300?2"
               alt="Slide 2"
             />
@@ -50,10 +52,28 @@ const SlickSlider = () => {
 
           <SwiperSlide>
             <img
-              className="w-full rounded-2xl"
+              className="w-full  h-55 lg:h-145 md:h-100  rounded-2xl"
               src="https://picsum.photos/800/300?3"
               alt="Slide 3"
             />
+          </SwiperSlide>
+          <SwiperSlide>
+            <div>
+              <img
+                className="w-full h-55 lg:h-145 md:h-100 rounded-2xl"
+                src={img}
+                alt="Slide 4"
+              />
+            </div>
+          </SwiperSlide>
+          <SwiperSlide>
+            <div>
+              <img
+                className="w-full h-55 lg:h-145 md:h-100 rounded-2xl"
+                src={img2}
+                alt="Slide 5"
+              />
+            </div>
           </SwiperSlide>
         </Swiper>
       </div>

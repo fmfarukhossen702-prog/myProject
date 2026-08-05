@@ -1,11 +1,18 @@
 import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { NavLink } from "react-router";
+import { activeReducer } from "../Store/slice";
 
 const Navbar = () => {
-  const [active,setActive] = useState(false)
+  const active = useSelector((state) => state.counter.active);
+  const dispatch = useDispatch();
+  const [color, setColor] = useState(null);
+
   return (
     <div>
-      <nav className="bg-neutral-primary fixed bg-[#ffff]  left-0  w-full z-20 top-0 start-0 border-b border-default">
+      <nav
+        className={` ${active && "h-35"} bg-neutral-primary fixed bg-[#ffff]  left-0  w-full z-20 top-0 start-0 border-b border-default`}
+      >
         <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
           <a
             href="https://flowbite.com/"
@@ -20,7 +27,8 @@ const Navbar = () => {
               Flowbite
             </span>
           </a>
-          <button onClick={() => setActive(!active)}
+          <button
+            onClick={() => dispatch(activeReducer(!active))}
             data-collapse-toggle="navbar-default"
             type="button"
             className="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-body rounded-base md:hidden hover:bg-neutral-secondary-soft hover:text-heading focus:outline-none focus:ring-2 focus:ring-neutral-tertiary"
@@ -47,32 +55,50 @@ const Navbar = () => {
           </button>
           <div
             className={`${
-              active ? "block" : "hidden"
+              active ? "block " : "hidden"
             } w-full md:block md:w-auto`}
             id="navbar-default"
           >
-            <ul className="font-medium flex flex-col p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary">
-              <li>
+            <ul
+              className={` ${active && "gap-5 overflow-y-auto overflow-scroll"} font-medium flex  p-4 md:p-0 mt-4 border border-default rounded-base bg-neutral-secondary-soft  px-1 md:px-0 justify-center flex-row md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-neutral-primary`}
+            >
+              <li
+                onClick={() => setColor("list1")}
+                className={`${color === "list1" ? "text-red-500" : "text-black"}`}
+              >
                 <NavLink to="/" end>
                   Home
                 </NavLink>
               </li>
-              <li>
-                <NavLink to="about" end>
-                  About
-                </NavLink>
-              </li>
-              <li>
+
+              <li
+                onClick={() => setColor("list3")}
+                className={`${color === "list3" ? "text-red-500" : "text-black"}`}
+              >
                 <NavLink to="product" end>
                   Product
                 </NavLink>
               </li>
-              <li>
+              <li
+                onClick={() => setColor("list2")}
+                className={`${color === "list2" ? "text-red-500" : "text-black"}`}
+              >
+                <NavLink to="about" end>
+                  About
+                </NavLink>
+              </li>
+              <li
+                onClick={() => setColor("list4")}
+                className={`${color === "list4" ? "text-red-500" : "text-black"}`}
+              >
                 <NavLink to="service" end>
                   Services
                 </NavLink>
               </li>
-              <li>
+              <li
+                onClick={() => setColor("list5")}
+                className={`${color === "list5" ? "text-red-500" : "text-black"}`}
+              >
                 <NavLink to="contact" end>
                   Contact
                 </NavLink>
